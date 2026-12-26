@@ -8,14 +8,14 @@ interface HeaderProps {
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E2E5EA] bg-[#F8F9FA]/90 backdrop-blur-md dark:border-[#1F2630] dark:bg-[#0D1014]/90">
+    <header className="sticky top-0 z-30 border-b border-[#E2E5EA] bg-[#F8F9FA]/92 backdrop-blur-md dark:border-[#1F2937] dark:bg-[#0B0D10]/92">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-8">
         <a
           id="nav-brand"
           href="#top"
-          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#111315] transition-opacity hover:opacity-80 dark:text-[#F1F5F9]"
+          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#111315] transition-opacity hover:opacity-80 dark:text-[#F3F4F6]"
         >
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#D4D8DF] bg-white font-mono text-[11px] font-semibold tracking-tight text-[#111315] dark:border-[#2C3542] dark:bg-[#14181F] dark:text-[#F1F5F9]">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#D4D8DF] bg-white font-mono text-[11px] font-semibold tracking-tight text-[#111315] dark:border-[#374151] dark:bg-[#12161C] dark:text-[#F3F4F6]">
             AS
           </span>
           <span className="hidden sm:inline">{PROFILE.name}</span>
@@ -25,21 +25,21 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           <a
             id="nav-projects"
             href="#projects"
-            className="rounded-md px-2.5 py-1.5 text-sm text-[#4B525B] transition-colors hover:bg-[#ECEFF3] hover:text-[#111315] dark:text-[#9AA4B2] dark:hover:bg-[#181E27] dark:hover:text-[#F1F5F9]"
+            className="rounded-md px-2.5 py-1.5 text-sm text-[#4B525B] transition-colors hover:bg-[#ECEFF3] hover:text-[#111315] dark:text-[#9CA3AF] dark:hover:bg-[#171C24] dark:hover:text-[#F3F4F6]"
           >
             Projects
           </a>
           <a
             id="nav-skills"
             href="#skills"
-            className="rounded-md px-2.5 py-1.5 text-sm text-[#4B525B] transition-colors hover:bg-[#ECEFF3] hover:text-[#111315] dark:text-[#9AA4B2] dark:hover:bg-[#181E27] dark:hover:text-[#F1F5F9]"
+            className="rounded-md px-2.5 py-1.5 text-sm text-[#4B525B] transition-colors hover:bg-[#ECEFF3] hover:text-[#111315] dark:text-[#9CA3AF] dark:hover:bg-[#171C24] dark:hover:text-[#F3F4F6]"
           >
             Skills
           </a>
           <a
             id="nav-education"
             href="#education"
-            className="rounded-md px-2.5 py-1.5 text-sm text-[#4B525B] transition-colors hover:bg-[#ECEFF3] hover:text-[#111315] dark:text-[#9AA4B2] dark:hover:bg-[#181E27] dark:hover:text-[#F1F5F9]"
+            className="rounded-md px-2.5 py-1.5 text-sm text-[#4B525B] transition-colors hover:bg-[#ECEFF3] hover:text-[#111315] dark:text-[#9CA3AF] dark:hover:bg-[#171C24] dark:hover:text-[#F3F4F6]"
           >
             Education
           </a>
@@ -53,7 +53,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             Resume.pdf
           </a>
 
-          <div className="mx-1 h-4 w-px bg-[#E2E5EA] dark:bg-[#1F2630]" aria-hidden="true" />
+          <div className="mx-1 h-4 w-px bg-[#E2E5EA] dark:bg-[#1F2937]" aria-hidden="true" />
 
           <button
             id="theme-toggle"
@@ -61,7 +61,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#D4D8DF] bg-white text-[#4B525B] transition-colors hover:border-[#B8C0CC] hover:text-[#111315] dark:border-[#262F3B] dark:bg-[#14181F] dark:text-[#9AA4B2] dark:hover:border-[#3A4658] dark:hover:text-[#F1F5F9]"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#D4D8DF] bg-white text-[#4B525B] transition-colors hover:border-[#B8C0CC] hover:text-[#111315] dark:border-[#1F2937] dark:bg-[#12161C] dark:text-[#9CA3AF] dark:hover:border-[#374151] dark:hover:text-[#F3F4F6]"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>

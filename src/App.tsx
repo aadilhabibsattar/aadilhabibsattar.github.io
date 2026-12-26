@@ -10,11 +10,11 @@ import { SkillsSection } from './components/SkillsSection'
 import type { ProjectItem } from './data/portfolio'
 
 function getInitialTheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'dark'
   try {
-    return window.localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
+    return window.localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
   } catch {
-    return 'light'
+    return 'dark'
   }
 }
 
@@ -42,10 +42,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#111315] transition-colors duration-150 dark:bg-[#0D1014] dark:text-[#F1F5F9]">
+    <div className="min-h-screen bg-[#F8F9FA] text-[#111315] transition-colors duration-150 dark:bg-[#0B0D10] dark:text-[#F3F4F6]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#111315] focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#F3F4F6] focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-[#0B0D10]"
       >
         Skip to content
       </a>

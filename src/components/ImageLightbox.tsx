@@ -117,7 +117,7 @@ function ImageLightboxContent({
     }
   }
 
-  const canvasBg = image.surface === 'schematic' ? 'bg-[#F5F4EF]' : 'bg-white'
+  const canvasBg = image.surface === 'schematic' ? 'bg-[#F6F5F0]' : 'bg-white'
 
   return (
     <div
@@ -125,16 +125,16 @@ function ImageLightboxContent({
       role="dialog"
       aria-modal="true"
       aria-label={`${image.title} — full-resolution inspector`}
-      className="fixed inset-0 z-50 flex flex-col bg-[#0B0E12]/92 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col bg-[#080A0D]/94 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
       {/* Top toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0F131A]/95 px-4 py-3 text-white sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1F2937] bg-[#0B0D10]/96 px-4 py-3 text-white sm:px-6">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-[#F8FAFC]">{image.title}</p>
-          <p className="hidden font-mono text-[11px] text-[#94A3B8] sm:block">
+          <p className="truncate text-sm font-medium text-[#F9FAFB]">{image.title}</p>
+          <p className="hidden font-mono text-[11px] text-[#9CA3AF] sm:block">
             Scroll or use controls to zoom · Drag to pan when zoomed · Press Esc to close
           </p>
         </div>
@@ -146,14 +146,14 @@ function ImageLightboxContent({
             onClick={() => applyZoom(zoom - ZOOM_STEP)}
             disabled={zoom <= MIN_ZOOM}
             aria-label="Zoom out"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-[#1F2937] bg-[#12161C] text-[#F3F4F6] transition-colors hover:border-[#374151] hover:bg-[#181E27] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ZoomOut className="h-4 w-4" />
           </button>
 
           <span
             id="lightbox-zoom-level"
-            className="min-w-[3.5rem] text-center font-mono text-xs font-medium text-[#E2E8F0]"
+            className="min-w-[3.5rem] text-center font-mono text-xs font-medium text-[#E5E7EB]"
           >
             {Math.round(zoom * 100)}%
           </span>
@@ -164,7 +164,7 @@ function ImageLightboxContent({
             onClick={() => applyZoom(zoom + ZOOM_STEP)}
             disabled={zoom >= MAX_ZOOM}
             aria-label="Zoom in"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-[#1F2937] bg-[#12161C] text-[#F3F4F6] transition-colors hover:border-[#374151] hover:bg-[#181E27] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ZoomIn className="h-4 w-4" />
           </button>
@@ -175,7 +175,7 @@ function ImageLightboxContent({
             onClick={() => applyZoom(1)}
             aria-label="Reset zoom"
             title="Reset zoom (0)"
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded border border-white/15 bg-white/5 px-2.5 font-mono text-xs text-white transition-colors hover:bg-white/15"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded border border-[#1F2937] bg-[#12161C] px-2.5 font-mono text-xs text-[#F3F4F6] transition-colors hover:border-[#374151] hover:bg-[#181E27]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Fit</span>
@@ -187,7 +187,7 @@ function ImageLightboxContent({
             target="_blank"
             rel="noopener noreferrer"
             title="Open original PNG in new tab"
-            className="inline-flex h-8 items-center gap-1.5 rounded border border-white/15 bg-white/5 px-2.5 font-mono text-xs text-white transition-colors hover:bg-white/15"
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-[#1F2937] bg-[#12161C] px-2.5 font-mono text-xs text-[#F3F4F6] transition-colors hover:border-[#374151] hover:bg-[#181E27]"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Raw PNG</span>
@@ -199,7 +199,7 @@ function ImageLightboxContent({
             type="button"
             onClick={onClose}
             aria-label="Close image inspector"
-            className="ml-1 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
+            className="ml-1 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-[#374151] bg-[#171C24] text-[#F9FAFB] transition-colors hover:bg-[#232B37]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -222,7 +222,7 @@ function ImageLightboxContent({
         }}
       >
         <div
-          className={`rounded-lg border border-black/15 p-3 shadow-2xl sm:p-5 ${canvasBg}`}
+          className={`rounded-lg border border-white/15 p-3 shadow-2xl sm:p-5 ${canvasBg}`}
           style={{
             transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${zoom})`,
             transformOrigin: 'center center',
@@ -239,8 +239,8 @@ function ImageLightboxContent({
       </div>
 
       {/* Bottom caption bar */}
-      <div className="border-t border-white/10 bg-[#0F131A]/95 px-4 py-2.5 text-center sm:px-6">
-        <p className="mx-auto max-w-3xl text-xs text-[#CBD5E1]">{image.caption}</p>
+      <div className="border-t border-[#1F2937] bg-[#0B0D10]/96 px-4 py-2.5 text-center sm:px-6">
+        <p className="mx-auto max-w-3xl text-xs text-[#D1D5DB]">{image.caption}</p>
       </div>
     </div>
   )
